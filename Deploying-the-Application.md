@@ -2,7 +2,7 @@
 
 There are two helper scripts on the server (`start-api.sh` and `stop-api.sh`) which handle starting and stopping the service. The API is run via `uwsgi` and hidden behind an `nginx` instance. To run it manually (without the script), use:
 
-```
+```bash
 source venv/bin/activate # on the server, uwsgi is installed inside the virtualenv
 nohup uwsgi api.ini & # run the API such that it will not stop when you log out of SSH
 ```
