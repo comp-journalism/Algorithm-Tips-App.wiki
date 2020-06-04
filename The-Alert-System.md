@@ -10,6 +10,16 @@ The `/alert/trigger` endpoint will return 401 unless the requester's IP address 
 
 **Note:** this uses the TCP address, so while hosting within AWS or another PaaS it is tremendously unlikely that you will be able to use any meaningful address besides localhost due to the proxies placed between the server and the rest of the web.
 
+## Periodic Triggers
+
+The script `scripts/setup-cron.py` creates 3 cronjobs to trigger periodic alerts by calling the `/alert/trigger` endpoint:
+
+- Weekly (7 days): call `/alert/trigger?frequency=weekly`
+- Semi-Weekly (10 days): call `/alert/trigger?frequency=semi-weekly`
+- Monthly (30 days): call `/alert/trigger?frequency=monthly`
+
+The `frequency` is used to prevent new alerts from becoming misaligned with their cron job. For example: if a weekly alert were created between the Weekly and Semi-Weekly triggers, it would otherwise be sent by the Semi-Weekly trigger and then skipped over by the Weekly trigger because it'd been sent only 4 days prior---resulting in an effective send period of 10 days until the periods naturally realigned over time. The frequency flag prevents this.
+
 ## When Triggered...
 
 When a permitted client triggers an alert, the server proceeds as follows:
