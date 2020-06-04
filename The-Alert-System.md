@@ -42,3 +42,16 @@ Some important things to keep in mind:
 
 - Rendering for HTML emails tends to be *much* more restricted than for full web pages. Using `<table>`-based layouts is considered best practice to ensure the email renders correctly across devices (especially Outlook).
 - Including both Text and HTML contents, as well as including clear Unsubscribe links helps prevent the email from being flagged as spam.
+
+# What is Tracked
+
+When an alert email is sent, the following information is recorded in `sent_alerts` in the database:
+
+- The ID of the triggering alert (`alert_id`). Note that this is *not* specified as a foreign key, so that even if the user deletes the alert later we can still see how many emails were generated for each alert.
+- A complete copy of the alert that was matched. If a user modifies the alert later, this copy is **not** changed.
+- The timestamp at which the email was sent (`send_date`).
+- The link sent to the recipient (`db_link`; the same as `links.alert` in the template).
+
+Colloquially, I call these entries "sends".
+
+Additionally, the ID of every matched lead is recorded in `sent_alert_contents`. This allows tracking the interest in each lead relatively easily, as well as interest in kinds of leads by joining onto the `leads` or `annotated_leads` tables.
