@@ -53,6 +53,14 @@ Some important things to keep in mind:
 - Rendering for HTML emails tends to be *much* more restricted than for full web pages. Using `<table>`-based layouts is considered best practice to ensure the email renders correctly across devices (especially Outlook).
 - Including both Text and HTML contents, as well as including clear Unsubscribe links helps prevent the email from being flagged as spam.
 
+## Updating Tests
+
+Snapshot tests are used to ensure that a change does not accidentally break the rendered emails. If you change the email templates, then you *also* need to update the snapshots for the tests to pass. This can be done by running:
+
+```bash
+pytest api --snapshot-update
+```
+
 # What is Tracked
 
 When an alert email is sent, the following information is recorded in `sent_alerts` in the database:
