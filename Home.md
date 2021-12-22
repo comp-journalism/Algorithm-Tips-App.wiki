@@ -1,4 +1,4 @@
 Welcome to the Algorithm-Tips-App wiki!
 
-- TODO
+# TODO
  - Move the Google Client ID into a configuration file. 
