@@ -14,3 +14,5 @@ location / {
 ```
 
 and then restart the server with `service nginx restart`.
+
+In addition these details need to be served from 443 to support https, which is required in order to get Google login to work. 
