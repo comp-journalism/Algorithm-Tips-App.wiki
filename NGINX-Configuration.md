@@ -25,7 +25,6 @@ server {
         listen       [::]:443 ssl http2 default_server;
         server_name  localhost;
         root         /var/www;
-#
         ssl_certificate "<insert pem>";
         ssl_certificate_key "<insert key>";
 
