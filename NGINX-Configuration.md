@@ -16,9 +16,10 @@ location / {
 and then restart the server with `service nginx restart`.
 
 
-To get Google login to work on http you also need to add the block below which the correct paths to the ssl certificate (pem) and certificate_key (key)
+In addition these details need to be served from 443 to support https, which is required in order to get Google login to work. 
+Add the block below which the correct paths to the ssl certificate (pem) and certificate_key (key)
 
-server {
+```server {
         listen       443 ssl http2 default_server;
         listen       [::]:443 ssl http2 default_server;
         server_name  localhost;
@@ -60,7 +61,6 @@ server {
         error_page 500 502 503 504 /50x.html;
             location = /50x.html {
         }
-    }
+    }```
 
 
-In addition these details need to be served from 443 to support https, which is required in order to get Google login to work. 
